@@ -11,7 +11,7 @@
             background-color: #fcfbf9; 
             color: #333;
             margin: 0;
-            padding: 0; /* ロック画面用にpaddingをリセット */
+            padding: 0;
             line-height: 1.8;
             -webkit-tap-highlight-color: transparent;
         }
@@ -102,7 +102,6 @@
             font-size: 0.9rem;
         }
 
-        /* エラー時の揺れるアニメーション */
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             20%, 60% { transform: translateX(-5px); }
@@ -114,12 +113,11 @@
             color: #ff5252;
         }
 
-
         /* -------------------------
            メインコンテンツ（台本部分）
         ------------------------- */
         #main-content {
-            display: none; /* 初期状態は非表示 */
+            display: none; 
             padding: 3vw 5vw;
             max-width: 800px;
             margin: 0 auto;
@@ -262,7 +260,7 @@
         </div>
     </div>
 
-    <!-- メインコンテンツ（ロック解除後に表示） -->
+    <!-- メインコンテンツ -->
     <div id="main-content">
         <h1>「百白・白石梅花藻祭り 2026」ステージ（25分）</h1>
 
@@ -270,7 +268,7 @@
         <div class="player-box">
             <div class="track-title"><span class="track-number">1</span>登場曲 新しいふるさと（1番のみ〜1分）</div>
             <audio controls controlsList="nodownload" preload="metadata">
-                <source src="/Users/ryoga/Documents/compressed/M1.aac" type="audio/aac">
+                <source src="./compressed/M1.aac" type="audio/aac">
             </audio>
         </div>
 
@@ -305,7 +303,7 @@
         <div class="player-box">
             <div class="track-title"><span class="track-number">2</span>さくら（2分30秒）</div>
             <audio controls controlsList="nodownload" preload="metadata">
-                <source src="/Users/ryoga/Documents/compressed/M2.aac" type="audio/aac">
+                <source src="./compressed/M2.aac" type="audio/aac">
             </audio>
         </div>
 
@@ -313,7 +311,7 @@
         <div class="player-box">
             <div class="track-title"><span class="track-number">3</span>世界を食べて生きている（3分）</div>
             <audio controls controlsList="nodownload" preload="metadata">
-                <source src="/Users/ryoga/Documents/compressed/M3.aac" type="audio/aac">
+                <source src="./compressed/M3.aac" type="audio/aac">
             </audio>
         </div>
 
@@ -340,7 +338,7 @@
         <div class="player-box">
             <div class="track-title"><span class="track-number">4</span>スターダストメモリー（3分）</div>
             <audio controls controlsList="nodownload" preload="metadata">
-                <source src="/Users/ryoga/Documents/compressed/M4.aac" type="audio/aac">
+                <source src="./compressed/M4.aac" type="audio/aac">
             </audio>
         </div>
 
@@ -356,7 +354,7 @@
         <div class="player-box">
             <div class="track-title"><span class="track-number">5</span>丸森シルクワールド（3分）</div>
             <audio controls controlsList="nodownload" preload="metadata">
-                <source src="/Users/ryoga/Documents/compressed/M5.aac" type="audio/aac">
+                <source src="./compressed/M5.aac" type="audio/aac">
             </audio>
         </div>
 
@@ -403,7 +401,7 @@
         <div class="player-box">
             <div class="track-title"><span class="track-number">6</span>フレンズ</div>
             <audio controls controlsList="nodownload" preload="metadata">
-                <source src="/Users/ryoga/Documents/compressed/M6.aac" type="audio/aac">
+                <source src="./compressed/M6.aac" type="audio/aac">
             </audio>
         </div>
 
@@ -423,7 +421,7 @@
         <div class="player-box">
             <div class="track-title"><span class="track-number encore">7</span>「歌フェス！」（2分半）</div>
             <audio controls controlsList="nodownload" preload="metadata">
-                <source src="/Users/ryoga/Documents/compressed/annkoru.aac" type="audio/aac">
+                <source src="./compressed/annkoru.aac" type="audio/aac">
             </audio>
         </div>
 
@@ -443,7 +441,7 @@
     <script>
         // --- テンキーとパスワードの処理 ---
         let enteredPassword = "";
-        const targetPassword = "8374"; // 設定パスワード
+        const targetPassword = "8374"; 
         
         const pwdDisplay = document.getElementById("pwd-display");
         const errorMsg = document.getElementById("error-msg");
@@ -451,7 +449,6 @@
         const mainContent = document.getElementById("main-content");
 
         function updateDisplay() {
-            // 入力された文字数分だけ「＊」を表示
             pwdDisplay.textContent = "＊".repeat(enteredPassword.length);
         }
 
@@ -461,9 +458,8 @@
                 updateDisplay();
                 errorMsg.textContent = ""; 
                 
-                // 4桁入力されたら自動判定
                 if (enteredPassword.length === 4) {
-                    setTimeout(checkPassword, 150); // 少しだけ待って「＊」を見せる
+                    setTimeout(checkPassword, 150); 
                 }
             }
         }
@@ -482,15 +478,12 @@
 
         function checkPassword() {
             if (enteredPassword === targetPassword) {
-                // 正解の場合：ロック画面を消してメイン画面を表示
                 lockScreen.style.display = "none";
                 mainContent.style.display = "block";
             } else {
-                // 不正解の場合：エラーメッセージと揺れるアニメーション
                 errorMsg.textContent = "パスワードが違います";
                 pwdDisplay.classList.add("shake");
                 
-                // アニメーションが終わったらリセット
                 setTimeout(() => {
                     pwdDisplay.classList.remove("shake");
                     clearKey();
